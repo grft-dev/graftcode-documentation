@@ -40,7 +40,7 @@ Keep integration and business logic behind non-public or non-exported members. *
 | **Secrets and configurations** | Keys, connection strings, and environment-specific values remain in your secret stores and config systems. |
 | **Infrastructure and scaling** | VMs, containers, load balancers, and orchestration are your operational boundary. |
 
-See [Gateway and hosted modules](gateway-and-hosted-modules.md#data-boundary) for a category-by-category table of destinations and runtime paths.
+See [Gateway and hosted modules](https://docs.graftcode.com/core-concepts/gateway-and-hosted-modules#data-boundary) for a category-by-category table of destinations and runtime paths.
 
 ## What Graftcode Engine receives
 

@@ -76,7 +76,7 @@ reflect these flags for your Receiver/Caller pair.
 | **Streaming live async handles** | Results are flattened after Receiver completion. |
 | **Remote vs in-memory** | Network calls still have latency and failure modes. |
 
-`Task` / `ValueTask` / `async` on a .NET Receiver public method use **completed-result** semantics in UGM, separate from [parsable framework types](../reference/type-compatibility-matrix.md#parsable-framework-types) such as `System.DateTime`. See [Known limitations](../reference/known-limitations.md#invocation-and-async).
+`Task` / `ValueTask` / `async` on a .NET Receiver public method use **completed-result** semantics in UGM, separate from [parsable framework types](https://docs.graftcode.com/reference/type-compatibility-matrix#parsable-framework-types) such as `System.DateTime`. See [Known limitations](https://docs.graftcode.com/reference/known-limitations#invocation-and-async).
 
 ## What does not happen per call
 

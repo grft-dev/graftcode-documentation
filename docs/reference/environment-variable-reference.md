@@ -13,8 +13,13 @@ after initialization; restart the process after changes.
 | Variable | Values / purpose | Precedence |
 | --- | --- | --- |
 | `GG_DEBUG` | `1` or `TRUE` logs incoming/outgoing byte traffic | Independent debug switch |
+| `GG_GV` | `1` or `true` hosts Graftcode Vision and informational routes; `0` or `false` hides them | Overrides `--GV` |
+| `GG_GMA` | `0` or `false` skips module analysis and forces the model upload off | Overrides `--GMA` |
+| `GG_GSMU` | `0` or `false` skips uploading the model; no effect while module analysis is off | Overrides `--GSMU` |
+| `GG_VERBOSITY` | `debug`, `info`, or `warning` | Overrides `--verbosity` |
 | `GSMU_ENDPOINT` | Legacy public variable name that overrides the Graftcode Engine endpoint | Overrides `--endpoint` |
-| `GC_PROJECT_KEY` | Portal project JWT | Overrides `--projectKey` |
+| `GC_PROJECT_KEY` | Project key in `env:token` form (for example `dev:eyJ...`) or as a bare JWT | Overrides `--projectKey` |
+| `UWS_HTTP_MAX_HEADERS_SIZE` | Maximum HTTP request header size in bytes for the WebSocket/HTTP listener; default `16384` | Independent setting |
 
 Treat `GC_PROJECT_KEY` as a secret. `GG_DEBUG` can expose invocation data and should remain off during
 normal production operation.

@@ -29,7 +29,7 @@ transport has identical semantics. Choose the runtime host accordingly (see
 | WebSocket (`ws://`, `wss://`) | `ws://host/ws` or `wss://host/ws` | Available (built-in, default) |
 | TCP | `tcp://host:port` (or `host:port`); enable `--tcpServer` | Available (built-in, opt-in) |
 | HTTP/2 | HTTP(S) host ending in `h2`; enable `--http2Server` | Available (built-in, opt-in) |
-| Message queue / broker (Kafka, RabbitMQ, NATS, SQS, service bus) | Server plugin via `--config` | Plugin-based; availability depends on the specific plugin |
+| Message queue / broker (Kafka, RabbitMQ, NATS, SQS, service bus, and more) | Server plugin via `--config` | Plugin-based; see [Transport plugins](transport-plugins.md) for the 18 available plugins |
 
 Only in-memory, WebSocket, TCP, and HTTP/2 are built-in. Any queue or broker transport requires a
 transport plugin; do not assume a broker is supported because it appears in a diagram or design. WSS
@@ -47,9 +47,13 @@ only the HTTP/2 endpoint/configuration emitted by Vision.
 CORS affects browser HTTP surfaces and is configured with `--corsAllowedOrigins` or `--corsConfig`;
 it is not a substitute for authentication.
 
-The HTTP listener also serves a built-in `GET /status` liveness endpoint (returns `200 OK`). No
-dedicated metrics port, MCP route table, maximum message size, idle timeout, or proxy configuration
-is provided.
+`GET /status` (liveness, returns `200 OK`) and `GET /GV` (Vision) are served on both the WebSocket
+port (`80`) and the HTTP port (`81`). The tutorials use port `80`.
+
+MCP clients connect to `POST /mcp` on the WebSocket and HTTP ports, and on the HTTP/2 port when
+`--http2Server` is enabled; see
+[Endpoint and session](https://docs.graftcode.com/how-to-guides/expose-receiver-methods-for-mcp#4-endpoint-and-session).
+No dedicated metrics port, maximum message size, idle timeout, or proxy configuration is provided.
 
 ## Next steps
 

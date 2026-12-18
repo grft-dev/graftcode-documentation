@@ -106,4 +106,4 @@ key, versioning is disabled by default unless `--keepVersioning` is set. See
 
 - [Obtain and install a Graft](obtain-and-install-a-graft.md)
 - [Environment variables](../reference/environment-variable-reference.md)
-- [Core-concepts glossary — Project key](../core-concepts/core-concepts-glossary.md#project-key)
+- [Core-concepts glossary](../core-concepts/core-concepts-glossary.md)

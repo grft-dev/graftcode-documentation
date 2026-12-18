@@ -16,7 +16,7 @@ framework models, and implementation helpers internal.
 
 Use a plain module with a small, intentional public API. Prefer primitives, plain models, and
 language arrays. Async return types (`Task`, `Promise`, `async def`, …) are allowed on many
-Receivers when you need them—results complete on the Receiver; see [Invocation lifecycle](../core-concepts/invocation-lifecycle.md#async-cancellation-and-timeouts). Avoid `CancellationToken`, framework collection interfaces, and non-parsable BCL types on the public surface.
+Receivers when you need them—results complete on the Receiver; see [Invocation lifecycle](https://docs.graftcode.com/core-concepts/invocation-lifecycle#async-cancellation-and-timeouts). Avoid `CancellationToken`, framework collection interfaces, and non-parsable BCL types on the public surface.
 
 ```multi
 ```dotnet
@@ -65,7 +65,7 @@ end
 ```
 
 Use primitives and plain models. For the safest cross-runtime contracts, use ISO-8601 strings for
-dates and string identifiers for IDs. You can also use [parsable framework types](../reference/type-compatibility-matrix.md#parsable-framework-types) such as `System.DateTime` or `System.Guid`; generate the Caller package for each Caller runtime you use. The engine rejects **non-parsable** framework types (for example `List<T>`, `Stream`, `System.Type`) with HTTP `422`.
+dates and string identifiers for IDs. You can also use [parsable framework types](https://docs.graftcode.com/reference/type-compatibility-matrix#parsable-framework-types) such as `System.DateTime` or `System.Guid`; generate the Caller package for each Caller runtime you use. The engine rejects **non-parsable** framework types (for example `List<T>`, `Stream`, `System.Type`) with HTTP `422`.
 
 ## 2. Build the Receiver
 
@@ -95,7 +95,7 @@ bundle install
 
 Install and run **[Graftcode Gateway](../core-concepts/gateway-and-hosted-modules.md)** (`gg`) if you have not
 already—it hosts your built module, discovers the public surface, and publishes the callable surface. See
-[Run Gateway locally](run-gateway-locally.md#1-install-gateway).
+[Run Gateway locally](https://docs.graftcode.com/how-to-guides/run-gateway-locally#1-install-gateway).
 
 ```multi
 ```dotnet
@@ -126,7 +126,7 @@ keys from examples.
 Check Gateway output and Graftcode Vision for the expected type and methods. Treat the discovered
 surface as a review gate: remove accidental public members before Callers install a Graft.
 
-For types beyond the [portable baseline](../reference/type-compatibility-matrix.md#portable-baseline),
+For types beyond the [portable baseline](https://docs.graftcode.com/reference/type-compatibility-matrix#portable-baseline),
 generate a Caller package per Receiver→Caller direction and follow the emitted API.
 
 ## Next steps

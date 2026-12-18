@@ -5,8 +5,9 @@ description: "Expose only the Gateway listeners required by the selected transpo
 
 # Networking and ports
 
-Gateway defaults to WebSocket port `80` and Vision HTTP port `81`. TCP port `82` and HTTP/2 port `83`
-are disabled unless `--tcpServer` or `--http2Server` is enabled.
+Gateway defaults to WebSocket port `80` and Vision HTTP port `81`. Vision (`/GV`) and `/status` are
+served on both of those ports. TCP port `82` and HTTP/2 port `83` are disabled unless `--tcpServer`
+or `--http2Server` is enabled.
 
 ## Deployment checklist
 

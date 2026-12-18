@@ -29,7 +29,7 @@ the package, imports, configuration, and call surface of your running version.
 - **Contract types:** prefer primitives, strings, and plain models; non-parsable framework types are
   rejected at generation (`422`). Parsable types (dates, UUIDs, URIs) and async completion on the
   Receiver are supported with pair-specific mapping rules where noted. See [type mapping](../core-concepts/type-mapping.md) and
-  [invocation lifecycle](../core-concepts/invocation-lifecycle.md#async-cancellation-and-timeouts).
+  [invocation lifecycle](https://docs.graftcode.com/core-concepts/invocation-lifecycle#async-cancellation-and-timeouts).
 - **Execution:** clients default to in-memory; set the remote host before the first call. Static,
   stateless methods scale best; instance identity needs affinity and can break on restart.
 - **Packages:** a free standalone Gateway's registry ID can change on restart. Copy the emitted

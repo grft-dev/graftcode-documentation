@@ -35,11 +35,11 @@ Sets headers only for a specific function invocation. The headers are scoped to 
 
 ```multi
 ```typescript
-import { GraftConfig, MyService } from '@graft/nuget-MyService';
+import { GraftConfig, MyService } from '@graft/nuget-<package-name>';
 
 // Set headers globally
 GraftConfig.setHeaders({
-  'Authorization': 'Bearer token123',
+  'Authorization': 'Bearer <token>',
   'X-Correlation-Id': 'abc-123'
 });
 
@@ -55,7 +55,7 @@ using graft.nuget.MyService;
 // Set headers globally
 GraftConfig.SetHeaders(new Dictionary<string, string>
 {
-    { "Authorization", "Bearer token123" },
+    { "Authorization", "Bearer <token>" },
     { "X-Correlation-Id", "abc-123" }
 });
 
@@ -79,7 +79,7 @@ import java.util.HashMap;
 
 // Set headers globally
 Map<String, String> headers = new HashMap<>();
-headers.put("Authorization", "Bearer token123");
+headers.put("Authorization", "Bearer <token>");
 headers.put("X-Correlation-Id", "abc-123");
 GraftConfig.setHeaders(headers);
 
@@ -94,7 +94,7 @@ from graft_nuget_myservice import GraftConfig, MyService
 
 # Set headers globally
 GraftConfig.set_headers({
-    'Authorization': 'Bearer token123',
+    'Authorization': 'Bearer <token>',
     'X-Correlation-Id': 'abc-123'
 })
 
@@ -118,7 +118,7 @@ use MyGraftPackage\MyService;
 
 // Set headers globally
 GraftConfig::setHeaders([
-    'Authorization' => 'Bearer token123',
+    'Authorization' => 'Bearer <token>',
     'X-Correlation-Id' => 'abc-123'
 ]);
 
@@ -133,7 +133,7 @@ require 'graft_nuget_mypackage'
 
 # Set headers globally
 GraftConfig.set_headers({
-  'Authorization' => 'Bearer token123',
+  'Authorization' => 'Bearer <token>',
   'X-Correlation-Id' => 'abc-123'
 })
 
@@ -212,6 +212,8 @@ gem install graftcode-context
 | Python | `graftcode-context` | Python >= 3.9 |
 | PHP | `graftcode/graftcode-context` | PHP >= 7.4 or >= 8.0 |
 | Ruby | `graftcode-context` | Ruby >= 3.1.0 |
+
+These are the minimum versions for the context library. Hosting and Graft minimums are in [Supported runtimes and package managers](../reference/supported-runtimes-and-package-managers.md).
 
 ---
 

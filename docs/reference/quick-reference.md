@@ -9,7 +9,7 @@ description: "Gateway, package installation, invocation, ports, and troubleshoot
 
 Install **Graftcode Gateway** (`gg`) from
 [Gateway releases](https://github.com/grft-dev/graftcode-gateway/releases) before hosting a module.
-See [Run Gateway locally](../how-to-guides/run-gateway-locally.md#1-install-gateway).
+See [Run Gateway locally](https://docs.graftcode.com/how-to-guides/run-gateway-locally#1-install-gateway).
 
 Build a plain module, then host the actual artifact:
 
@@ -24,7 +24,7 @@ Use `gg.exe` on Windows. Supported CLI runtime names and version baselines are l
 
 **Public packages:** install from the Graftcode registry at `https://grft.dev` (Maven:
 `https://grft.dev/maven2/`, pip: `https://grft.dev/simple/`) using documented package coordinates.
-See [Obtain and install a Graft](../how-to-guides/obtain-and-install-a-graft.md#install-a-public-graft) for
+See [Obtain and install a Graft](https://docs.graftcode.com/how-to-guides/obtain-and-install-a-graft#install-a-public-graft) for
 sample packages and commands.
 
 **Your own Receiver:** open the running Gateway's Vision UI, choose the Caller package manager, and
@@ -120,7 +120,7 @@ names in the installed package:
 - No types: pass the built module path explicitly; verify public/exported members.
 - Install `404`: repeat the exact registry-qualified command from the current Vision instance.
 - Package generation `422`: remove or replace the named **non-parsable** framework type (use plain
-  models, language arrays, or [parsable types](type-compatibility-matrix.md#parsable-framework-types)).
+  models, language arrays, or [parsable types](https://docs.graftcode.com/reference/type-compatibility-matrix#parsable-framework-types)).
 - State lost after restart/scale-in: recreate the remote object or redesign as static/stateless.
 
 ## Operations

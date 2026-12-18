@@ -30,7 +30,7 @@ NAV_TITLE_PATTERN = re.compile(
     r'title:\s*"([^"]+)"\s*\n\s*path:\s*"([^"]+\.md)"'
 )
 TITLE_PATTERN = re.compile(r'^title:\s*["\']?(.*?)["\']?\s*$', re.MULTILINE)
-FENCE_PATTERN = re.compile(r"^```(.*)$", re.MULTILINE)
+FENCE_PATTERN = re.compile(r"^(`{3,})(.*)$")
 
 
 def markdown_files() -> list[Path]:
@@ -64,15 +64,34 @@ def validate_links(path: Path, text: str, errors: list[str]) -> None:
 
 
 def validate_fences(path: Path, text: str, warnings: list[str]) -> None:
-    fences = FENCE_PATTERN.findall(text)
-    if len(fences) % 2:
-        warnings.append(f"{path.relative_to(ROOT)}: unmatched fenced code block")
-        return
-    for index in range(0, len(fences), 2):
-        if not fences[index].strip():
-            warnings.append(
-                f"{path.relative_to(ROOT)}: code fence has no language at fence {index // 2 + 1}"
-            )
+    # A ```multi block holds one nested fenced block per runtime, so a bare ``` inside it
+    # closes the nested block (or the multi block itself), not an unlabeled block.
+    relative = path.relative_to(ROOT)
+    ticks = 0  # length of the open outer fence; 0 when outside any fence
+    in_multi = False
+    in_nested = False
+    opened = 0
+    for line in text.splitlines():
+        match = FENCE_PATTERN.match(line)
+        if not match:
+            continue
+        run, info = len(match.group(1)), match.group(2).strip()
+        if not ticks:
+            opened += 1
+            ticks, in_multi = run, info == "multi"
+            if not info:
+                warnings.append(f"{relative}: code fence has no language at fence {opened}")
+        elif in_multi and run == ticks:
+            if in_nested:
+                in_nested = bool(info)
+            elif info:
+                in_nested = True
+            else:
+                ticks, in_multi = 0, False
+        elif run >= ticks and not info:
+            ticks = 0
+    if ticks:
+        warnings.append(f"{relative}: unmatched fenced code block")
 
 
 def split_frontmatter(text: str) -> tuple[str | None, str]:

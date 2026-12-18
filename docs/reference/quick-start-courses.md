@@ -19,6 +19,14 @@ Call a hosted backend from a browser app.
 | React | [connect-frontend-to-backend/react](https://docs.graftcode.com/quick-start/connect-frontend-to-backend/react) |
 | Vue | [connect-frontend-to-backend/vue](https://docs.graftcode.com/quick-start/connect-frontend-to-backend/vue) |
 | Angular | [connect-frontend-to-backend/angular](https://docs.graftcode.com/quick-start/connect-frontend-to-backend/angular) |
+| Next.js | [connect-frontend-to-backend/nextjs](https://docs.graftcode.com/quick-start/connect-frontend-to-backend/nextjs) |
+| Preact | [connect-frontend-to-backend/preact](https://docs.graftcode.com/quick-start/connect-frontend-to-backend/preact) |
+| Svelte | [connect-frontend-to-backend/svelte](https://docs.graftcode.com/quick-start/connect-frontend-to-backend/svelte) |
+| SolidJS | [connect-frontend-to-backend/solidjs](https://docs.graftcode.com/quick-start/connect-frontend-to-backend/solidjs) |
+| Astro | [connect-frontend-to-backend/astro](https://docs.graftcode.com/quick-start/connect-frontend-to-backend/astro) |
+| Qwik | [connect-frontend-to-backend/qwik](https://docs.graftcode.com/quick-start/connect-frontend-to-backend/qwik) |
+| Vanilla JS | [connect-frontend-to-backend/vanillajs](https://docs.graftcode.com/quick-start/connect-frontend-to-backend/vanillajs) |
+| WebAssembly | [connect-frontend-to-backend/webassembly](https://docs.graftcode.com/quick-start/connect-frontend-to-backend/webassembly) |
 
 ## Expose a backend service
 
@@ -32,6 +40,10 @@ Host a Receiver module with Gateway.
 | Java | [expose-backend/java](https://docs.graftcode.com/quick-start/expose-backend/java) |
 | Kotlin | [expose-backend/kotlin](https://docs.graftcode.com/quick-start/expose-backend/kotlin) |
 | Groovy | [expose-backend/groovy](https://docs.graftcode.com/quick-start/expose-backend/groovy) |
+| PHP | [expose-backend/php](https://docs.graftcode.com/quick-start/expose-backend/php) |
+| Ruby | [expose-backend/ruby](https://docs.graftcode.com/quick-start/expose-backend/ruby) |
+
+Kotlin and Groovy are covered only by the expose-backend tutorial.
 
 ## Connect microservices
 
@@ -43,8 +55,8 @@ One backend calls another through a generated Graft.
 | JavaScript | [connect-microservices/javascript](https://docs.graftcode.com/quick-start/connect-microservices/javascript) |
 | Python | [connect-microservices/python](https://docs.graftcode.com/quick-start/connect-microservices/python) |
 | Java | [connect-microservices/java](https://docs.graftcode.com/quick-start/connect-microservices/java) |
-| Kotlin | [connect-microservices/kotlin](https://docs.graftcode.com/quick-start/connect-microservices/kotlin) |
-| Groovy | [connect-microservices/groovy](https://docs.graftcode.com/quick-start/connect-microservices/groovy) |
+| PHP | [connect-microservices/php](https://docs.graftcode.com/quick-start/connect-microservices/php) |
+| Ruby | [connect-microservices/ruby](https://docs.graftcode.com/quick-start/connect-microservices/ruby) |
 
 ## Use modules from any technology
 
@@ -54,9 +66,10 @@ Install and call a remote module through your package manager.
 | --- | --- |
 | .NET | [use-modules-from-any-technology/dotnet](https://docs.graftcode.com/quick-start/use-modules-from-any-technology/dotnet) |
 | JavaScript | [use-modules-from-any-technology/javascript](https://docs.graftcode.com/quick-start/use-modules-from-any-technology/javascript) |
+| Python | [use-modules-from-any-technology/python](https://docs.graftcode.com/quick-start/use-modules-from-any-technology/python) |
 | Java | [use-modules-from-any-technology/java](https://docs.graftcode.com/quick-start/use-modules-from-any-technology/java) |
-| Kotlin | [use-modules-from-any-technology/kotlin](https://docs.graftcode.com/quick-start/use-modules-from-any-technology/kotlin) |
-| Groovy | [use-modules-from-any-technology/groovy](https://docs.graftcode.com/quick-start/use-modules-from-any-technology/groovy) |
+| PHP | [use-modules-from-any-technology/php](https://docs.graftcode.com/quick-start/use-modules-from-any-technology/php) |
+| Ruby | [use-modules-from-any-technology/ruby](https://docs.graftcode.com/quick-start/use-modules-from-any-technology/ruby) |
 
 ## Expose MCP for AI
 
@@ -68,8 +81,8 @@ Expose Receiver methods for MCP clients and agents.
 | JavaScript | [expose-mcp/javascript](https://docs.graftcode.com/quick-start/expose-mcp/javascript) |
 | Python | [expose-mcp/python](https://docs.graftcode.com/quick-start/expose-mcp/python) |
 | Java | [expose-mcp/java](https://docs.graftcode.com/quick-start/expose-mcp/java) |
-| Kotlin | [expose-mcp/kotlin](https://docs.graftcode.com/quick-start/expose-mcp/kotlin) |
-| Groovy | [expose-mcp/groovy](https://docs.graftcode.com/quick-start/expose-mcp/groovy) |
+| PHP | [expose-mcp/php](https://docs.graftcode.com/quick-start/expose-mcp/php) |
+| Ruby | [expose-mcp/ruby](https://docs.graftcode.com/quick-start/expose-mcp/ruby) |
 
 ## Switch between monolith and microservices
 
@@ -79,15 +92,10 @@ Change deployment topology with configuration, not rewrites.
 | --- | --- |
 | .NET | [switch-between-monolith-and-microservices/dotnet](https://docs.graftcode.com/quick-start/switch-between-monolith-and-microservices/dotnet) |
 | JavaScript | [switch-between-monolith-and-microservices/javascript](https://docs.graftcode.com/quick-start/switch-between-monolith-and-microservices/javascript) |
+| Python | [switch-between-monolith-and-microservices/python](https://docs.graftcode.com/quick-start/switch-between-monolith-and-microservices/python) |
 | Java | [switch-between-monolith-and-microservices/java](https://docs.graftcode.com/quick-start/switch-between-monolith-and-microservices/java) |
-| Kotlin | [switch-between-monolith-and-microservices/kotlin](https://docs.graftcode.com/quick-start/switch-between-monolith-and-microservices/kotlin) |
-| Groovy | [switch-between-monolith-and-microservices/groovy](https://docs.graftcode.com/quick-start/switch-between-monolith-and-microservices/groovy) |
-
-## Gaps
-
-Quick start does not publish dedicated PHP or Ruby articles at the time of writing. Use the closest
-JVM or JavaScript course for workflow patterns, then apply PHP or Ruby install and API shapes from
-Vision and the [runtime-specific notes](known-limitations.md#runtime-specific-notes).
+| PHP | [switch-between-monolith-and-microservices/php](https://docs.graftcode.com/quick-start/switch-between-monolith-and-microservices/php) |
+| Ruby | [switch-between-monolith-and-microservices/ruby](https://docs.graftcode.com/quick-start/switch-between-monolith-and-microservices/ruby) |
 
 ## Next steps
 

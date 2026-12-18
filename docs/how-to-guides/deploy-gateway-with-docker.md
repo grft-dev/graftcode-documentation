@@ -14,7 +14,7 @@ Typical layout:
 
 1. Start from an official runtime image (for example `mcr.microsoft.com/dotnet/sdk:9.0`).
 2. Copy and build/publish your Receiver module inside the image.
-3. Download and install `gg` inside the image (see [Run Gateway locally](run-gateway-locally.md#1-install-gateway)).
+3. Download and install `gg` inside the image (see [Run Gateway locally](https://docs.graftcode.com/how-to-guides/run-gateway-locally#1-install-gateway)).
 4. Set `CMD` to the same `gg <module>` command you would run on a host.
 5. Expose ports `80` (WebSocket) and `81` (Vision).
 
@@ -72,8 +72,8 @@ Operational notes:
   so images are reproducible. Add the `sha256sum -c` step once the release publishes a checksum.
 - **Secrets.** Inject `GC_PROJECT_KEY` at runtime (environment or secret store); do not bake it into
   the image.
-- **Vision exposure.** Port `81` serves Vision and `/status`. Do not expose it publicly in production;
-  restrict it to your network or an internal health check.
+- **Vision exposure.** Port `81` serves Vision and `/status`; port `80` serves them too. Do not expose
+  either port publicly in production; restrict them to your network or an internal health check.
 - **Graceful termination.** Ensure your orchestrator sends `SIGTERM` and allows the process to exit
   cleanly; pin Receiver dependencies in your build so the runtime image is deterministic.
 

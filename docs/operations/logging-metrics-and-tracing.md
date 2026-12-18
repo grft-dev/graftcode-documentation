@@ -19,10 +19,12 @@ payload bytes can expose sensitive data and increase log volume.
 
 Graftcode can propagate W3C Trace Context (`traceparent`) across a Graft call so a single remote call
 joins the Caller's trace instead of starting a new one. **.NET Callers** are the primary documented
-path; other runtimes depend on your Gateway and generated package versions (see [Known limitations](../reference/known-limitations.md#observability)).
+path; other runtimes depend on your Gateway and generated package versions (see [Known limitations](https://docs.graftcode.com/reference/known-limitations#observability)).
 
 Trace export is an application or platform responsibility. Instrument the Caller and Receiver with
-their normal OpenTelemetry setup and exporter; Gateway does not provide a built-in collector.
+their normal OpenTelemetry setup and exporter; Gateway does not provide a built-in collector. For .NET
+applications, the [Application Insights connector](https://github.com/grft-dev/graftcode-extensions/tree/main/observability/opentelemetry/dotnet/appinsights/GraftCode.Netcore.Telemetry.AppInsightsConnector)
+in the plugins repository configures Application Insights and bridges Graft spans.
 
 ### End-to-end trace example (.NET or Node.js)
 

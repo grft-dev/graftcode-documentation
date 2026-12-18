@@ -112,6 +112,7 @@ materially differ by stack. Regenerate consolidated guides with `scripts/consoli
 - [Errors and status reference](reference/errors-and-status-reference.md)
 - [Generated package structure](reference/generated-package-structure.md)
 - [Ports and protocols reference](reference/ports-and-protocols-reference.md)
+- [Transport plugins](reference/transport-plugins.md)
 - [Known limitations](reference/known-limitations.md)
 
 ## Troubleshooting
@@ -323,9 +324,12 @@ categories:
       - title: "Ports and protocols reference"
         path: "reference/ports-and-protocols-reference.md"
         order: 11
+      - title: "Transport plugins"
+        path: "reference/transport-plugins.md"
+        order: 12
       - title: "Known limitations"
         path: "reference/known-limitations.md"
-        order: 12
+        order: 13
   - name: "Troubleshooting"
     order: 6
     path: "troubleshooting"

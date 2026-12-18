@@ -29,14 +29,14 @@ and Node.js; JavaScript Callers need pair-specific numeric rules*).
 | Capability | Status | Current limitation | Recommended approach |
 | --- | --- | --- | --- |
 | Primitive and string contracts | Available | — | Prefer primitives, strings, arrays of supported values, and plain models. |
-| Non-parsable framework types on the public surface (for example `System.Type`, `List<T>`, `Stream`, most BCL types not in the parsable catalog) | Unsupported | Installing or generating the Caller package fails with HTTP `422` and a message that a framework type is not supported. The rule applies to types from **your Receiver's** runtime libraries, not only .NET. | Use primitives, plain models, language arrays, [parsable types](type-compatibility-matrix.md#parsable-framework-types), or ISO-8601 strings for maximum portability. See [Errors and status](errors-and-status-reference.md). |
-| Parsable framework types (`System.DateTime`, `System.Guid`, selected `java.time.*`, `datetime.datetime`, …) | Available (pair-specific) | Listed in the cross-runtime **parsable types** catalog; package generation does not treat them like opaque framework models. Mapping and timezone semantics vary by Receiver→Caller pair. | Prefer ISO-8601 strings when one contract must serve every Caller; otherwise use parsable types and follow Vision or the generated Caller API. See [Parsable framework types](type-compatibility-matrix.md#parsable-framework-types). |
+| Non-parsable framework types on the public surface (for example `System.Type`, `List<T>`, `Stream`, most BCL types not in the parsable catalog) | Unsupported | Installing or generating the Caller package fails with HTTP `422` and a message that a framework type is not supported. The rule applies to types from **your Receiver's** runtime libraries, not only .NET. | Use primitives, plain models, language arrays, [parsable types](https://docs.graftcode.com/reference/type-compatibility-matrix#parsable-framework-types), or ISO-8601 strings for maximum portability. See [Errors and status](errors-and-status-reference.md). |
+| Parsable framework types (`System.DateTime`, `System.Guid`, selected `java.time.*`, `datetime.datetime`, …) | Available (pair-specific) | Listed in the cross-runtime **parsable types** catalog; package generation does not treat them like opaque framework models. Mapping and timezone semantics vary by Receiver→Caller pair. | Prefer ISO-8601 strings when one contract must serve every Caller; otherwise use parsable types and follow Vision or the generated Caller API. See [Parsable framework types](https://docs.graftcode.com/reference/type-compatibility-matrix#parsable-framework-types). |
 | Nested models, nullability, enums, and primitive arrays | Available | Supported across the documented runtimes when every member stays portable. Edge cases still differ by Receiver→Caller direction. | Design shallow models; generate a Caller package for each direction you use. |
 | Maps, sets, framework collections (`List<T>`, `Dictionary<,>`, …), and rich unions | Unsupported on the public surface | Framework collection interfaces and most non-parsable collection shapes are not in the portable baseline; `List<T>`-style signatures fail generation (`422`). On **Python Receivers**, public `dict` and `tuple` type hints on the callable surface are treated the same way and also fail generation (`422`). | Prefer plain models and language arrays. |
 | Generics | Pair-specific | Constraints, variance, overloads, and nested generics are not portable across every runtime pair. | Expose a concrete facade with fixed types on the public surface. |
 | Binary buffers (`byte[]`, `bytes`, `Uint8Array`, …) on the public surface | Available | Mapped as primitive byte arrays over Hypertube, not as opaque framework types. | Respect operational limits (timeouts, payload size) for very large buffers. |
 | Inheritance and polymorphism | Pair-specific | Base classes, interfaces, overrides, and abstract members can appear on the callable surface and in generated Caller packages when every type in the hierarchy uses portable members. Constructor choice, abstract types, multiple inheritance, override resolution, and dispatch still vary by Receiver→Caller pair—not every source-language hierarchy maps identically on every Caller. | Keep hierarchies shallow; expose concrete types for construction; use base or interface parameters only when members are portable; generate and test each Receiver→Caller direction you ship. |
-| 64-bit integers and `decimal` to a JavaScript Caller | Pair-specific | JavaScript `number` cannot safely represent every 64-bit or exact-decimal value. | Use `int` or a string for exact values. See [Directional notes](type-compatibility-matrix.md#directional-notes). |
+| 64-bit integers and `decimal` to a JavaScript Caller | Pair-specific | JavaScript `number` cannot safely represent every 64-bit or exact-decimal value. | Use `int` or a string for exact values. See [Directional notes](https://docs.graftcode.com/reference/type-compatibility-matrix#directional-notes). |
 
 See [Type compatibility matrix](type-compatibility-matrix.md) and [Type mapping](../core-concepts/type-mapping.md).
 
@@ -55,12 +55,12 @@ See [Supported runtimes and package managers](supported-runtimes-and-package-man
 | Capability | Status | Current limitation | Recommended approach |
 | --- | --- | --- | --- |
 | `CancellationToken` and similar on a public method | Unsupported | Not a portable cross-runtime contract. | Keep cancellation internal; use Caller-side timeouts. |
-| Async completion on the Receiver (`Task`/`Task<T>`, `ValueTask`, `Promise`, `async def`, …) | Available | Results are completed on the Receiver; handles are not sent over the wire. UGM `METHOD_COMPLETION` drives the generated Caller wrapper. | Follow Vision and the installed package; see [Invocation lifecycle](../core-concepts/invocation-lifecycle.md#async-cancellation-and-timeouts). |
+| Async completion on the Receiver (`Task`/`Task<T>`, `ValueTask`, `Promise`, `async def`, …) | Available | Results are completed on the Receiver; handles are not sent over the wire. UGM `METHOD_COMPLETION` drives the generated Caller wrapper. | Follow Vision and the installed package; see [Invocation lifecycle](https://docs.graftcode.com/core-concepts/invocation-lifecycle#async-cancellation-and-timeouts). |
 | Asynchronous generated Caller API | Available (runtime-specific) | Deferred returns and `execute_async`/`ExecuteAsync` appear in .NET, Node.js, Python, Ruby, PHP, JVM, and others depending on metadata and pair. | Follow the exact call shape in the installed package and Vision. |
 | Cross-runtime cancellation and timeouts | Unsupported (built-in) | There is no built-in cross-runtime cancellation. | Apply timeouts, retries, and cancellation in Caller code and infrastructure. |
 | Callbacks, delegates, and events | Unsupported (as durable cross-runtime contracts) | Lifecycle, reconnect, error, and browser behavior are not established as portable graft contracts. | Use request/result methods; keep callbacks internal to one runtime. |
 
-See [Async, cancellation, and timeouts](../core-concepts/invocation-lifecycle.md#async-cancellation-and-timeouts).
+See [Async, cancellation, and timeouts](https://docs.graftcode.com/core-concepts/invocation-lifecycle#async-cancellation-and-timeouts).
 
 ## Stateful behavior
 
@@ -144,7 +144,7 @@ See [Ports and protocols](ports-and-protocols-reference.md).
 
 - SDK-style projects compile all `.cs` files recursively. Keep Caller and test projects outside the
   Receiver library directory so unintended code does not enter the callable surface.
-- Public `async`/`Task<T>`/`ValueTask` are supported as **completed-result** contracts; `CancellationToken` on the public surface is not. Prefer language arrays over `List<T>` on signatures. See [Invocation lifecycle](../core-concepts/invocation-lifecycle.md#async-cancellation-and-timeouts).
+- Public `async`/`Task<T>`/`ValueTask` are supported as **completed-result** contracts; `CancellationToken` on the public surface is not. Prefer language arrays over `List<T>` on signatures. See [Invocation lifecycle](https://docs.graftcode.com/core-concepts/invocation-lifecycle#async-cancellation-and-timeouts).
 
 **Node.js / TypeScript**
 

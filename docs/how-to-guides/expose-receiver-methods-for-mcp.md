@@ -5,8 +5,9 @@ articleTitle: Expose Receiver methods for MCP
 ---
 # Expose Receiver methods for MCP
 
-Gateway can participate in MCP workflows when the deployment enables the relevant HTTP surfaces and
-CORS settings. Verify behavior on your Gateway release and test MCP clients against your deployment.
+Gateway serves hosted methods as MCP tools at `/mcp` on its WebSocket, HTTP, and HTTP/2 ports; see
+[Endpoint and session](#4-endpoint-and-session) for the request shape. Browser or edge MCP clients
+also need the CORS settings below.
 
 ## 1. Host the Receiver
 
@@ -71,7 +72,59 @@ gg <module> --corsConfig ./cors.config
 List explicit origins. Do not use a wildcard (`*`) origin in production, and keep
 `allowCredentials=false` unless a specific origin requires credentials.
 
-## 4. Verify
+## 4. Endpoint and session
+
+MCP is served at `/mcp` on the WebSocket port (default `80`), the HTTP port (default `81`), and the
+HTTP/2 port (default `83`) when `--http2Server` is enabled.
+
+| Request | Result |
+| --- | --- |
+| `POST /mcp` | Handles JSON-RPC: `initialize`, `tools/list`, `tools/call` |
+| `GET /mcp` | `405` |
+| `DELETE /mcp` with the `Mcp-Session-Id` header | Ends the session (`204`) |
+
+The `initialize` response returns the `Mcp-Session-Id` and `MCP-Protocol-Version` headers. Send the
+session ID on the requests that follow. A notification such as `notifications/initialized` gets `202`.
+
+Example `tools/list` request, sent to `http://localhost:81/mcp` with the session header, against the
+module hosted in step 1 (the JavaScript command with `--types PriceService --methods calculate`):
+
+```json
+{"jsonrpc": "2.0", "id": 2, "method": "tools/list"}
+```
+
+Response:
+
+```json
+{
+  "result": {
+    "tools": [
+      {
+        "name": "calculate",
+        "title": "Calculate",
+        "description": "Static method PriceService.calculate",
+        "inputSchema": {
+          "type": "object",
+          "properties": { "kwhUsed": { "type": ["string", "integer", "number"] } },
+          "required": ["kwhUsed"]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": { "value": { "type": ["string", "integer", "number"] } },
+          "required": ["value"]
+        }
+      }
+    ]
+  },
+  "jsonrpc": "2.0",
+  "id": 2
+}
+```
+
+Parameter types come from the module: an untyped JavaScript module reports every parameter as
+`string`, `integer`, or `number`.
+
+## 5. Verify
 
 Confirm types in Vision, exercise an MCP client against the Gateway HTTP surface, and treat
 authorization as explicit application work.

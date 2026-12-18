@@ -74,8 +74,9 @@ Install Gateway first if needed: [Run Gateway locally](run-gateway-locally.md).
 
 ### 2. Open Vision
 
-Default HTTP port is `81`. When Gateway runs in a container, map host port `81` to reach Vision
-(for example `http://localhost:81/GV`). See [Deploy with Docker](deploy-gateway-with-docker.md).
+Default HTTP port is `81`; Vision is also served on the WebSocket port (`80`). When Gateway runs in a
+container, map host port `81` to reach Vision (for example `http://localhost:81/GV`). See
+[Deploy with Docker](deploy-gateway-with-docker.md).
 
 ### 3. Copy the install command
 

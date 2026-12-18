@@ -7,7 +7,7 @@ description: "How Graftcode Gateway selects runtimes, hosts modules, exposes tra
 
 **Graftcode Gateway (`gg`)** is the host process for one or more modules. Install `gg` from
 [Gateway releases](https://github.com/grft-dev/graftcode-gateway/releases) before use—see
-[Run Gateway locally](../how-to-guides/run-gateway-locally.md#1-install-gateway). It selects or detects a runtime, loads the configured modules, exposes runtime-call transports, and can serve Graftcode Vision.
+[Run Gateway locally](https://docs.graftcode.com/how-to-guides/run-gateway-locally#1-install-gateway). It selects or detects a runtime, loads the configured modules, exposes runtime-call transports, and can serve Graftcode Vision.
 
 ## Selecting modules and runtimes
 
@@ -20,7 +20,7 @@ Pass the built module as the first positional argument (`gg ./path/to/module.dll
 Gateway uses these default ports:
 
 - WebSocket service calls: port `80`;
-- Vision HTTP UI: port `81`;
+- Vision HTTP UI: port `81` (Vision and `/status` are also served on port `80`);
 - optional TCP server: port `82`;
 - optional HTTP/2 server: port `83`.
 

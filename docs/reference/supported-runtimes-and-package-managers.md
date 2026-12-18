@@ -21,11 +21,10 @@ the full Caller/Receiver path is available. Use this matrix for role support; us
 | Python 3 | Yes | Yes | Yes | pip / PyPI | 3.11+ | 3.6 | Available | Import-based analysis runs module init code |
 | PHP | Yes | Yes | Yes | Composer | 8.1+ | 7.4 | Available | Composer packages may run post-install steps |
 | Ruby | Yes | Yes | Yes | RubyGems | 3.x | 3.0 | Available | Package name and require name may differ |
-| Python 2.7 | Listed by CLI | Not documented | Not documented | Not documented | — | 2.7 | Unsupported | Present as a CLI runtime name only |
-| Perl | Listed by CLI | No | Not documented | None | — | — | Unsupported | Gateway lists `perl`, but no Graft generation or Caller path exists |
 
-Status labels: **Available** (reachable through a documented public path), **Unsupported** (no Graft
-generation or Caller path). Type and precision rules are pair-specific; see
+Status label: **Available** (reachable through a documented public path). Python 2.7 and Perl have
+no Graft generation or Caller path; see [Perl and Python 2.7](#perl-and-python-27). Type and precision
+rules are pair-specific; see
 [Type compatibility matrix](type-compatibility-matrix.md) and [Known limitations](known-limitations.md).
 
 "Host Receiver code" and "Act as Caller" are separate capabilities. Runtime availability also depends
@@ -48,9 +47,10 @@ identifiers or package names by hand. See
 
 ## Perl and Python 2.7
 
-Gateway advertises `perl` and `python27` as host runtime names, but there is no Graft generation,
-package endpoint, or Caller path for them today. Do not infer a CPAN workflow or a Python 2.7
-generated package. Follow release notes until a complete path is added.
+Python 2.7 and Perl are not in the capability matrix. Gateway lists `python27` as a host runtime
+name, but there is no Graft generation, package endpoint, or Caller path for it today. `perl` is not
+accepted by `gg --runtime` in Gateway 1.5.2. Do not infer a CPAN workflow or a Python 2.7 generated
+package. Follow release notes until a complete path is added.
 
 ## Next steps
 

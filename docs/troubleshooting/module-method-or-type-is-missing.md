@@ -28,7 +28,7 @@ keywords: "graftcode module not discovered, missing method, unsupported type, HT
    - .NET requires visible top-level types and public declared methods; special-name methods are treated
      separately.
    - Node.js/TypeScript starts from runtime exports; type-only exports are not callable.
-   - Other runtimes require loadable public declarations; see the [runtime-specific notes](../reference/known-limitations.md#runtime-specific-notes).
+   - Other runtimes require loadable public declarations; see the [runtime-specific notes](https://docs.graftcode.com/reference/known-limitations#runtime-specific-notes).
 5. **Check active filters.** A type or method filter can intentionally remove a member. Compare the
    fully qualified type and bare/qualified method names against the configured patterns.
 6. **Inspect the analyzed model before the generated package.** If the member is absent from the model,
@@ -48,7 +48,7 @@ keywords: "graftcode module not discovered, missing method, unsupported type, HT
 - **Filter excludes member:** correct or remove the active filter and confirm the new model before
   reinstalling.
 - **Unsupported framework type:** replace it with primitives, language arrays, or an explicitly modeled
-  public type. If the message names a type in the [parsable catalog](../reference/type-compatibility-matrix.md#parsable-framework-types),
+  public type. If the message names a type in the [parsable catalog](https://docs.graftcode.com/reference/type-compatibility-matrix#parsable-framework-types),
   verify the Receiver→Caller pair instead of assuming a blanket ban. Otherwise use ISO-8601 strings for
   dates/times and strings for identifiers.
 - **Generic or callback shape fails:** expose a concrete, flattened request/result facade and keep the
