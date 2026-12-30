@@ -11,11 +11,11 @@ Gateway CLI/environment settings and Caller `GraftConfig` are separate configura
 
 Gateway environment variables are:
 
-- `GG_DEBUG`: `1` or `TRUE` enables byte-traffic console logging;
+- `GG_VERBOSITY`: `debug`, `info`, or `warning`; overrides `--verbosity`;
 - `GSMU_ENDPOINT`: legacy public variable name that overrides the Graftcode Engine endpoint (`--endpoint`);
 - `GC_PROJECT_KEY`: overrides `--projectKey`.
 
-Store `GC_PROJECT_KEY` as a secret. Avoid `GG_DEBUG` in production because byte-level traffic can
+Store `GC_PROJECT_KEY` as a secret. Avoid `GG_VERBOSITY=debug` in production because debug output can
 contain sensitive invocation data.
 
 CLI controls module/runtime selection, listener ports, optional servers, Vision, type filtering,

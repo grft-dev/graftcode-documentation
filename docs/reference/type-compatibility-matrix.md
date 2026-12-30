@@ -83,7 +83,7 @@ default for calendar contracts across all pairs.
 | callbacks, delegates, events (as cross-runtime contracts) | Not established as portable graft contracts. | Prefer explicit request/result methods. |
 | remote object references as durable state | No durable lifetime guarantee. | Keep state behind explicit IDs. |
 
-`Task` / `Task<T>` / `async` on a .NET Receiver **return type** are handled per [Invocation lifecycle](../core-concepts/invocation-lifecycle.md#async-cancellation-and-timeouts), not as unsupported opaque framework types.
+`Task` / `Task<T>` / `async` on a .NET Receiver **return type** are handled per [Invocation lifecycle](https://docs.graftcode.com/core-concepts/invocation-lifecycle#async-cancellation-and-timeouts), not as unsupported opaque framework types.
 
 ## Directional notes
 
@@ -91,7 +91,7 @@ Behavior can differ by direction. Use these rules when designing the public surf
 
 - **.NET Receiver → Node Caller:** `long` and `decimal` are unsafe as JavaScript `number`; use `int`
   or strings. Deferred/async shapes follow UGM completion metadata (`Promise<T>`, `executeAsync`, …)—see
-  [Invocation lifecycle](../core-concepts/invocation-lifecycle.md#async-cancellation-and-timeouts).
+  [Invocation lifecycle](https://docs.graftcode.com/core-concepts/invocation-lifecycle#async-cancellation-and-timeouts).
 - **Node Receiver → .NET Caller:** numeric width and nullability mapping follow the generated package;
   a JS `number` maps to a floating-point type unless modeled otherwise.
 - **Java Receiver → Node Caller:** `long` handling follows JavaScript numeric limits; non-public methods

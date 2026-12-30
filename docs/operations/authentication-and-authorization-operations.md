@@ -18,7 +18,7 @@ Four security concerns are separate and must not be conflated (see the canonical
 Receiver business logic remains in the Receiver-controlled environment. During a normal invocation,
 runtime payloads travel from the Caller through the configured transport to Gateway and the Receiver;
 they do not pass through Graftcode Engine (see the canonical
-[data boundary](../core-concepts/gateway-and-hosted-modules.md#data-boundary)). The **Project Key** associates
+[data boundary](https://docs.graftcode.com/core-concepts/gateway-and-hosted-modules#data-boundary)). The **Project Key** associates
 Gateway with a project; it is **not** proof that a runtime call is authorized.
 
 ## Recommended approach (current release)
@@ -73,7 +73,7 @@ GraftConfig.stateless = true
 
 Default deny at the Receiver boundary, log authorization decisions without credentials, and keep
 policy logic independent from transport. Never place a full token in an exception message or log line,
-and keep `GG_DEBUG` off outside controlled diagnosis (it can log invocation data).
+and keep `GG_VERBOSITY=debug` off outside controlled diagnosis (it can log invocation data).
 
 ## Multi-user Callers: prefer per-invocation identity
 

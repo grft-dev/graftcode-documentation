@@ -1,12 +1,13 @@
 ---
 title: Expose Receiver methods for MCP
-description: Host a module with MCP support and resolve tool calls with --mcpBaseClass.
+description: Host a module with MCP support and call its tools from an MCP client.
 articleTitle: Expose Receiver methods for MCP
 ---
 # Expose Receiver methods for MCP
 
-Gateway can participate in MCP workflows when the deployment enables the relevant HTTP surfaces and
-CORS settings. Verify behavior on your Gateway release and test MCP clients against your deployment.
+Gateway serves hosted methods as MCP tools at `/mcp` on its WebSocket, HTTP, and HTTP/2 ports; see
+[Endpoint and session](#3-endpoint-and-session) for the request shape. Browser or edge MCP clients
+also need the CORS settings below.
 
 ## 1. Host the Receiver
 
@@ -36,20 +37,7 @@ gg ./lib/ --types PriceService --methods calculate
 ```
 ```
 
-## 2. Set MCP base class
-
-When MCP `tools/call` uses a bare method name and `params.class` is empty, Gateway can resolve the
-declaring type from `--mcpBaseClass`:
-
-```bash
-gg <module> \
-  --mcpBaseClass <fully-qualified-type-name>
-```
-
-Use the fully qualified type name for your runtime (for example `Pricing.PriceService`, `com.app.Util`,
-`package.module`, `MyModule::MyClass`).
-
-## 3. Configure CORS for MCP clients
+## 2. Configure CORS for MCP clients
 
 Browser or edge MCP clients may require CORS headers such as `MCP-Protocol-Version` and
 `Mcp-Session-Id`. Example `cors.config`:
@@ -70,6 +58,61 @@ gg <module> --corsConfig ./cors.config
 
 List explicit origins. Do not use a wildcard (`*`) origin in production, and keep
 `allowCredentials=false` unless a specific origin requires credentials.
+
+## 3. Endpoint and session
+
+MCP is served at `/mcp` on the WebSocket port (default `80`), the HTTP port (default `81`), and the
+HTTP/2 port (default `83`) when `--http2Server` is enabled.
+
+| Request | Result |
+| --- | --- |
+| `POST /mcp` | Handles JSON-RPC: `initialize`, `tools/list`, `tools/call` |
+| `GET /mcp` | `405` |
+| `DELETE /mcp` with the `Mcp-Session-Id` header | Ends the session (`204`) |
+
+The `initialize` response returns the `Mcp-Session-Id` and `MCP-Protocol-Version` headers. Send the
+session ID on the requests that follow. A notification such as `notifications/initialized` gets `202`.
+
+Example `tools/list` request, sent to `http://localhost:81/mcp` with the session header, against the
+module hosted in step 1 (the JavaScript command with `--types PriceService --methods calculate`):
+
+```json
+{"jsonrpc": "2.0", "id": 2, "method": "tools/list"}
+```
+
+Response:
+
+```json
+{
+  "result": {
+    "tools": [
+      {
+        "name": "calculate",
+        "title": "Calculate",
+        "description": "Static method PriceService.calculate",
+        "inputSchema": {
+          "type": "object",
+          "properties": { "kwhUsed": { "type": ["string", "integer", "number"] } },
+          "required": ["kwhUsed"]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": { "value": { "type": ["string", "integer", "number"] } },
+          "required": ["value"]
+        }
+      }
+    ]
+  },
+  "jsonrpc": "2.0",
+  "id": 2
+}
+```
+
+Parameter types come from the module: an untyped JavaScript module reports every parameter as
+`string`, `integer`, or `number`.
+
+Call a tool with `tools/call` using the exact `name` returned by `tools/list`. Any other name returns
+`-32602 Unknown tool`.
 
 ## 4. Verify
 

@@ -50,7 +50,7 @@ Each graft invocation is a **single completed request/response**. The Receiver f
 (`Task`, `Promise`, coroutines) before serializing the result. On the Caller side, generated code
 uses Hypertube `execute()` or `execute_async()` / `ExecuteAsync()` for synchronous or parallel RPC;
 that is separate from whether the Receiver method was declared `async`. Live async handles are not
-passed as arguments or returned as ongoing tokens. See [Invocation lifecycle](invocation-lifecycle.md#async-cancellation-and-timeouts).
+passed as arguments or returned as ongoing tokens. See [Invocation lifecycle](https://docs.graftcode.com/core-concepts/invocation-lifecycle#async-cancellation-and-timeouts).
 
 ## What Hypertube does not guarantee
 

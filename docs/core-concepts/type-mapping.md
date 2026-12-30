@@ -49,7 +49,7 @@ These are interoperability baselines, not exhaustive mappings. Framework collect
 arbitrary non-parsable framework classes are not supported on the public surface. Shallow inheritance
 trees of portable types (base class, interface, override, abstract members) are modeled in UGM and
 mapped in generated Callers; deep or language-specific shapes (for example multiple inheritance and
-mixins) follow [pair-specific rules](../reference/type-compatibility-matrix.md#pair-specific). Boxed
+mixins) follow [pair-specific rules](https://docs.graftcode.com/reference/type-compatibility-matrix#pair-specific). Boxed
 and nullable values, unions, enums, records, generics, and maps follow the same pair-specific rules.
 
 ## Parsable framework types
@@ -61,19 +61,19 @@ framework `422` rule as types such as `System.Type` or `List<T>` on a .NET publi
 
 ISO-8601 **strings** are still the safest default when you need one contract for every Caller.
 When you use parsable types, generate the Caller package for each Receiver→Caller direction you ship
-and follow the emitted types in Vision. See [Parsable framework types](../reference/type-compatibility-matrix.md#parsable-framework-types).
+and follow the emitted types in Vision. See [Parsable framework types](https://docs.graftcode.com/reference/type-compatibility-matrix#parsable-framework-types).
 
 ## Async and deferred returns
 
 Generated Caller methods may be synchronous, `async`, or return deferred types (`Task`, `Promise`,
 coroutines) based on Receiver signatures and UGM completion metadata—not only on whether the
 Receiver method was written with `async`. Parallel Hypertube invocation uses `execute_async()` /
-`ExecuteAsync()` where emitted. See [Invocation lifecycle](invocation-lifecycle.md#async-cancellation-and-timeouts).
+`ExecuteAsync()` where emitted. See [Invocation lifecycle](https://docs.graftcode.com/core-concepts/invocation-lifecycle#async-cancellation-and-timeouts).
 
 ## Runtime support and per-runtime notes
 
 - [Supported runtimes and package managers](../reference/supported-runtimes-and-package-managers.md) — which runtimes host Receiver code and act as Caller.
-- [Runtime-specific notes](../reference/known-limitations.md#runtime-specific-notes) — per-runtime type and contract caveats.
+- [Runtime-specific notes](https://docs.graftcode.com/reference/known-limitations#runtime-specific-notes) — per-runtime type and contract caveats.
 
 Perl and Python 2.7 have no generated-package or type-mapping path.
 

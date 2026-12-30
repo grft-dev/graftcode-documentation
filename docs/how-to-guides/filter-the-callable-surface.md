@@ -13,7 +13,7 @@ intentional public API.
 | Flag | Purpose |
 | --- | --- |
 | `--types` | Comma-separated type names to expose |
-| `--methods` | Comma-separated method names to expose |
+| `--methods` | Comma-separated methods to expose, as `Method` or `Type.Method`; `*` and `?` wildcards are supported; empty means all |
 
 Example by runtime:
 
@@ -43,14 +43,14 @@ gg ./lib/
 ```
 ```
 
-Use `--graftOnly` when Gateway should publish the callable surface without starting runtime listeners:
+Use `--graftOnly` when Gateway should publish the callable surface without starting runtime listeners
+(it requires `--GMA`, which is on by default):
 
 ```bash
 gg --graftOnly <module-path> --types <Type> --methods <Method>
 ```
 
-Additional method filters also exist for some runtimes (wildcard patterns). See
-[Callable surface](../core-concepts/callable-surface.md).
+See [Callable surface](../core-concepts/callable-surface.md).
 
 ## Workflow
 

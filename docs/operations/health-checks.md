@@ -18,8 +18,10 @@ At minimum, supervise the Gateway process and selected listener. A process/socke
 whether the host is alive, not whether calls are correct.
 
 Gateway also exposes a built-in **`GET /status`** endpoint on its HTTP listener (default port `81`,
-available when the HTTP server is enabled). It returns `200 OK` with the body `OK` once the HTTP
-server is running, which is a convenient liveness probe:
+available when `--httpServer` is enabled, as it is by default). It is also served on the WebSocket
+port (`80`, unless `--webSocketServer=0`) and on the HTTP/2 port when `--http2Server` is enabled. It
+returns `200 OK` with the body `OK` once the HTTP server is running, which is a convenient liveness
+probe:
 
 ```bash
 curl -f http://<gateway-host>:81/status

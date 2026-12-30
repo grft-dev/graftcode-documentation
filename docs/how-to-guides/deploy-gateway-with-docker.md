@@ -14,7 +14,7 @@ Typical layout:
 
 1. Start from an official runtime image (for example `mcr.microsoft.com/dotnet/sdk:9.0`).
 2. Copy and build/publish your Receiver module inside the image.
-3. Download and install `gg` inside the image (see [Run Gateway locally](run-gateway-locally.md#1-install-gateway)).
+3. Download and install `gg` inside the image (see [Run Gateway locally](https://docs.graftcode.com/how-to-guides/run-gateway-locally#1-install-gateway)).
 4. Set `CMD` to the same `gg <module>` command you would run on a host.
 5. Expose ports `80` (WebSocket) and `81` (Vision).
 
@@ -35,12 +35,12 @@ RUN dotnet publish -c Release -o /app
 FROM mcr.microsoft.com/dotnet/aspnet:9.0
 
 # Pin the Gateway release you deploy. Set a checksum when the release publishes one.
-ARG GRAFTCODE_GATEWAY_VERSION=1.3.8
+ARG GRAFTCODE_GATEWAY_VERSION=1.5.6
 # ARG GRAFTCODE_GATEWAY_SHA256=<sha256-from-release-if-published>
 
 RUN apt-get update && apt-get install -y --no-install-recommends wget curl \
  && wget -O /tmp/gg.deb \
-      "https://github.com/grft-dev/graftcode-gateway/releases/download/${GRAFTCODE_GATEWAY_VERSION}/gg_linux_amd64.deb" \
+      "https://github.com/grft-dev/graftcode-gateway/releases/download/v${GRAFTCODE_GATEWAY_VERSION}/gg_linux_amd64.deb" \
  # && echo "${GRAFTCODE_GATEWAY_SHA256}  /tmp/gg.deb" | sha256sum -c - \
  && dpkg -i /tmp/gg.deb && rm /tmp/gg.deb \
  && apt-get purge -y wget && apt-get clean && rm -rf /var/lib/apt/lists/*
@@ -72,8 +72,8 @@ Operational notes:
   so images are reproducible. Add the `sha256sum -c` step once the release publishes a checksum.
 - **Secrets.** Inject `GC_PROJECT_KEY` at runtime (environment or secret store); do not bake it into
   the image.
-- **Vision exposure.** Port `81` serves Vision and `/status`. Do not expose it publicly in production;
-  restrict it to your network or an internal health check.
+- **Vision exposure.** Port `81` serves Vision and `/status`; port `80` serves them too. Do not expose
+  either port publicly in production; restrict them to your network or an internal health check.
 - **Graceful termination.** Ensure your orchestrator sends `SIGTERM` and allows the process to exit
   cleanly; pin Receiver dependencies in your build so the runtime image is deterministic.
 

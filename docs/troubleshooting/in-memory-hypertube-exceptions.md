@@ -117,13 +117,13 @@ runtime context is cached after first initialization.
 
 | Variable | Scope | Effect |
 | --- | --- | --- |
-| `GG_DEBUG=1` | Graft / protocol | Logs incoming and outgoing protocol bytes; may expose payload data |
+| `GG_VERBOSITY=debug` | Gateway | Turns on Gateway debug output; may expose invocation data |
 | `HYPERTUBE_DEBUG=true` | Hypertube SDK | Enables SDK-level debug output where supported |
 | `HYPERTUBE_DEBUG_MODE` | Hypertube native | Enables native launcher debug logging |
 | `HYPERTUBE_LOGGING_LEVEL` | Hypertube native | Adjusts native log verbosity |
 
 ```bash
-export GG_DEBUG=1
+export GG_VERBOSITY=debug
 export HYPERTUBE_RUBY_RUNTIME_PATH=/opt/ruby/lib/libruby.so
 export HYPERTUBE_KEY=<your-key>
 ```
@@ -235,7 +235,7 @@ overrides.
   when the resolved host is remote, not `inmemory`
 - [Module, method, or type is missing](module-method-or-type-is-missing.md) — graft surface or discovery
   issues (outside this article's scope)
-- [Debug Graft invocations](../how-to-guides/debug-graft-invocations.md) — `GG_DEBUG`, Vision, and staged
+- [Debug Graft invocations](../how-to-guides/debug-graft-invocations.md) — `GG_VERBOSITY=debug`, Vision, and staged
   checks
 - [Environment variable reference](../reference/environment-variable-reference.md) — activation, runtime
   paths, and diagnostic variables

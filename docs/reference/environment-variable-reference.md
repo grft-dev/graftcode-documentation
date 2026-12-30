@@ -12,12 +12,16 @@ after initialization; restart the process after changes.
 
 | Variable | Values / purpose | Precedence |
 | --- | --- | --- |
-| `GG_DEBUG` | `1` or `TRUE` logs incoming/outgoing byte traffic | Independent debug switch |
+| `GG_GV` | `1` or `true` hosts Graftcode Vision and informational routes; `0` or `false` hides them | Overrides `--GV` |
+| `GG_GMA` | `0` or `false` skips module analysis and forces the model upload off | Overrides `--GMA` |
+| `GG_GSMU` | `0` or `false` skips uploading the model; no effect while module analysis is off | Overrides `--GSMU` |
+| `GG_VERBOSITY` | `debug`, `info`, or `warning`; `debug` can log invocation data | Overrides `--verbosity` |
 | `GSMU_ENDPOINT` | Legacy public variable name that overrides the Graftcode Engine endpoint | Overrides `--endpoint` |
-| `GC_PROJECT_KEY` | Portal project JWT | Overrides `--projectKey` |
+| `GC_PROJECT_KEY` | Project key in `env:token` form (for example `dev:eyJ...`) or as a bare JWT | Overrides `--projectKey` |
+| `UWS_HTTP_MAX_HEADERS_SIZE` | Maximum HTTP request header size in bytes for the WebSocket/HTTP listener; default `16384` | Independent setting |
 
-Treat `GC_PROJECT_KEY` as a secret. `GG_DEBUG` can expose invocation data and should remain off during
-normal production operation.
+Treat `GC_PROJECT_KEY` as a secret. `GG_VERBOSITY=debug` can expose invocation data and should not be
+used during normal production operation.
 
 ## Generated Graft configuration sources
 
@@ -79,7 +83,7 @@ separate `HYPERTUBE_*_RUNTIME_PATH` variables in the native launchers.
 | `HYPERTUBE_LOGGING_LEVEL` | Hypertube native | `off`, `runtimeinfo` (default), `all` — overrides `loggingLevel` in config when set |
 | `HYPERTUBE_INSTRUMENTATION_KEY` | Hypertube telemetry | Application Insights instrumentation key; optional |
 
-`GG_DEBUG` (Gateway / protocol layer) and `HYPERTUBE_DEBUG` (Hypertube SDK) are independent. Enable
+`GG_VERBOSITY=debug` (Gateway) and `HYPERTUBE_DEBUG` (Hypertube SDK) are independent. Enable
 diagnostic variables only in controlled environments; captured logs may contain payload or credential
 data.
 
@@ -94,8 +98,8 @@ $env:HYPERTUBE_RUBY_RUNTIME_PATH = "C:\Ruby34-x64\bin\x64-ucrt-ruby340.dll"
 # Optional: point graftcode-config at a file instead of using cwd lookup
 $env:graftcode-config = "C:\apps\my-caller\graftcode-config.json"
 
-# Optional: protocol byte logging (redact before sharing)
-$env:GG_DEBUG = "1"
+# Optional: Gateway debug logging (redact before sharing)
+$env:GG_VERBOSITY = "debug"
 $env:HYPERTUBE_DEBUG = "true"
 ```
 
@@ -215,7 +219,7 @@ GraftConfig.stateless = true
 | Any Caller → Java graft | `JAVA_HOME` or `HYPERTUBE_JVM_RUNTIME_PATH` |
 | Any Caller → .NET graft | `HYPERTUBE_NETCORE_RUNTIME_VERSION`; `HT_NET_RUNTIME_CONFIG_PATH` if needed |
 | PHP graft with custom extensions | `PHP_HOME` |
-| Diagnose protocol / launcher issues | `GG_DEBUG`, `HYPERTUBE_DEBUG`, `HYPERTUBE_DEBUG_MODE`, `HYPERTUBE_LOGGING_LEVEL` |
+| Diagnose protocol / launcher issues | `GG_VERBOSITY=debug`, `HYPERTUBE_DEBUG`, `HYPERTUBE_DEBUG_MODE`, `HYPERTUBE_LOGGING_LEVEL` |
 | Gateway publication to portal | `GC_PROJECT_KEY` |
 
 ## Next steps

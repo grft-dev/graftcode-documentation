@@ -1,18 +1,20 @@
 ---
 title: "Debug Graft invocations"
-description: "Use GG_DEBUG, Vision, and structured checks to diagnose Gateway and Graft failures."
+description: "Use GG_VERBOSITY=debug, Vision, and structured checks to diagnose Gateway and Graft failures."
 articleTitle: "Debug Graft invocations"
 ---
 # Debug Graft invocations
 
-## 1. Enable byte-level Gateway logging
+## 1. Enable debug logging
 
 ```bash
-export GG_DEBUG=1
+export GG_VERBOSITY=debug
 gg <module>
 ```
 
-**Warning:** logs may contain sensitive payload bytes. Use only in controlled environments.
+You can also pass `--verbosity debug`.
+
+**Warning:** debug output can include invocation data. Use only in controlled environments.
 
 ## 2. Verify the hosted surface
 

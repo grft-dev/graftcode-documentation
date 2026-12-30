@@ -40,9 +40,9 @@ keywords: "graftcode connection refused, timeout, websocket, authentication, JWT
 9. **Classify the timeout.** Record whether it occurs during connect, TLS/handshake, authentication,
    invocation, or Receiver execution. Check Receiver and Gateway logs at the same timestamp.
 
-`GG_DEBUG=1` is documented to log incoming and outgoing byte traffic. It can expose payload or
-credential material; use it only in a controlled environment, redact captured output, and disable it
-after diagnosis.
+`GG_VERBOSITY=debug` (or `--verbosity debug`) turns on Gateway debug output. It can expose invocation
+data or credential material; use it only in a controlled environment, redact captured output, and
+disable it after diagnosis.
 
 ## Fixes
 

@@ -74,4 +74,4 @@ only. See [Supported runtimes and package managers](../reference/supported-runti
 - [Filter the callable surface](filter-the-callable-surface.md)
 - [Callable surface](../core-concepts/callable-surface.md)
 - [Type mapping](../core-concepts/type-mapping.md)
-- [Runtime-specific notes](../reference/known-limitations.md#runtime-specific-notes)
+- [Runtime-specific notes](https://docs.graftcode.com/reference/known-limitations#runtime-specific-notes)
